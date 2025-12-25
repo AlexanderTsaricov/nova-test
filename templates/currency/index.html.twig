@@ -4,18 +4,54 @@
 
 {% block body %}
 <style>
-    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; border: 1px solid black; }
-    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
+    .example-wrapper {
+        margin: 1em auto;
+        max-width: 800px;
+        width: 95%;
+        font: 18px/1.5 sans-serif;
+        border: 1px solid black;
+    }
+
+    .example-wrapper code {
+        background: #F5F5F5;
+        padding: 2px 6px;
+    }
+
+    .up {
+        color: green;
+    }
+
+    .down {
+        color: red;
+    }
 </style>
 
 <div class="example-wrapper">
     <h3>Курсы валют</h3>
     {% if rates is empty %}
-        <p>Сейчас в базе нет валют</p>
+    <p>Сейчас в базе нет валют</p>
     {% else %}
+    <div class="rates_box">
         {% for rate in rates %}
-            <p>{{ rate.name }} {{ rate.code }} {{ rate.rate }}</p>
+        <p class="rates_item" data-index="{{ loop.index0 }}">
+            {{ rate.name }} {{ rate.code }} {{ rate.rate }}
+            <span class="rates_update">.</span>
+        </p>
         {% endfor %}
+    </div>
     {% endif %}
+    <form id="currencyForm">
+        <label for="name">Имя</label>
+        <input type="text" id="name" name="name" required>
+
+        <label for="code">Код</label>
+        <input type="text" id="code" name="code" placeholder="USD" required>
+
+        <label for="course">Курс</label>
+        <input type="text" id="course" name="rate" placeholder="0" required>
+
+        <input type="submit" value="submit">
+    </form>
 </div>
+<script src="{{ asset('currency/script.js') }}"></script>
 {% endblock %}

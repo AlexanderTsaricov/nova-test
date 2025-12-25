@@ -15,6 +15,11 @@ composer install
 ```bash
 docker-compose up -d
 ```
+
+4. Проведите миграцию таблиц командой:
+```bash
+php bin/console doctrine:migrations:migrate
+```
 ## Включение расписания обновления валют
 
 Код расписания уже включен в репозиторий. Для запуска обновления просто воспользуйтесь командой:
@@ -27,3 +32,6 @@ nohup php bin/console messenger:consume scheduler_default -vv > var/log/schedule
 ```bash
 php bin/console app:update-currency
 ```
+
+ВНИМАНИЕ!
+База данных поднимется пустая. Для отображения курсов валют и их обновления необходимо добавить их в базу данных.

@@ -21,7 +21,7 @@ class UpdaterCurrency {
                 let newBox = '';
                 console.log(jsonData);
                 for (let index = 0; index < jsonData.length; index++) {
-                    newBox += `<p class=rates_item data-index="${index}">${jsonData[index]['name']} ${jsonData[index]['code']} ${jsonData[index]['rate']}`;
+                    newBox += `<p class="rates_item" data-index="${index}">${jsonData[index]['name']} ${jsonData[index]['code']} ${jsonData[index]['rate']}`;
 
                     if (this.oldStates[index] != null && this.oldStates[index]['rate'] < jsonData[index]['rate']) {
                         newBox += ' <span class="rates_update up">↑</span>';

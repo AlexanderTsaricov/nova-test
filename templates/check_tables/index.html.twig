@@ -1,0 +1,34 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Check Tables{% endblock %}
+
+{% block body %}
+<h1>Database Tables</h1>
+
+{% if tables is empty %}
+    <p>No tables found.</p>
+{% else %}
+    {% for table in tables %}
+        <h2>{{ table.name }}</h2>
+        <table border="1" cellpadding="5">
+            <tr>
+                <th>Name</th>
+                <th>Type</th>
+                <th>Length</th>
+                <th>Nullable</th>
+                <th>Default</th>
+            </tr>
+            {% for column in table.columns %}
+                <tr>
+                    <td>{{ column.name }}</td>
+                    <td>{{ column.type }}</td>
+                    <td>{{ column.length }}</td>
+                    <td>{{ column.nullable ? 'Yes' : 'No' }}</td>
+                    <td>{{ column.default }}</td>
+                </tr>
+            {% endfor %}
+        </table>
+    {% endfor %}
+{% endif %}
+
+{% endblock %}

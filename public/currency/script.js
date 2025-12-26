@@ -10,7 +10,7 @@ class UpdaterCurrency {
         this.sendRequest()
             .then((jsonData) => {
                 jsonData.forEach((data) => {
-                    this.oldStates.push({'name': data['name'], rate: data['oldRate'], 'code': data['code']});
+                    this.oldStates.push({'name': data['name'], 'oldRate': data['oldRate'], 'code': data['code']});
                 })
             });
     }

@@ -33,7 +33,7 @@ class UpdateCurrencyRatesHandler
 
             if ($rate !== null) {
                 $oldRate = $currency->getRate();
-                if ($oldRate != null) {
+                if ($oldRate !== null) {
                     $currency->setOldRate($oldRate);
                 }
                 $currency->setRate($rate);

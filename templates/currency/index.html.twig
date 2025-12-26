@@ -43,7 +43,13 @@
         {% for rate in rates %}
         <p class="rates_item" data-index="{{ loop.index0 }}">
             {{ rate.name }} {{ rate.code }} {{ rate.rate }}
-            <span class="rates_update">.</span>
+            {% if (rate.oldRate == rate.rate) %}
+                <span class="rates_update">.</span>
+            {% elseif (rate.oldRate < rate.rate) %}
+                <span class="rates_update up">↑</span>
+            {% else %}
+                <span class="rates_update down">↓</span>
+            {% endif %}
         </p>
         {% endfor %}
     </div>

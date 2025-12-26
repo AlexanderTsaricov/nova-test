@@ -7,16 +7,25 @@
 git clone <URL_репозитория>
 cd <имя_папки_репозитория>
 ```
-2. Установите все зависимости с помощью команды:
+2. Установите доступы в файле .env, например:
+```env
+MYSQL_ROOT_PASSWORD=adminadmin
+MYSQL_DATABASE=database
+MYSQL_USER=admin
+MYSQL_PASSWORD=admin
+DATABASE_URL="mysql://admin:admin@database:3306/database?serverVersion=8.3&charset=utf8mb4"
+```
+
+3. Установите все зависимости с помощью команды:
 ```bash
 composer install
 ```
-3. Поднимите контейнера с помощью команды:
+4. Поднимите контейнера с помощью команды:
 ```bash
 docker-compose up -d
 ```
 
-4. Проведите миграцию таблиц командой:
+5. Проведите миграцию таблиц командой:
 ```bash
 php bin/console doctrine:migrations:migrate
 ```

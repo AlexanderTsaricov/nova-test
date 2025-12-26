@@ -9,11 +9,16 @@ cd <имя_папки_репозитория>
 ```
 2. Установите доступы в файле .env, например:
 ```env
+APP_ENV=dev
+APP_SECRET=
+DEFAULT_URI=http://localhost
 MYSQL_ROOT_PASSWORD=adminadmin
 MYSQL_DATABASE=database
 MYSQL_USER=admin
 MYSQL_PASSWORD=admin
 DATABASE_URL="mysql://admin:admin@database:3306/database?serverVersion=8.3&charset=utf8mb4"
+MESSENGER_TRANSPORT_DSN=doctrine://default?auto_setup=0
+MAILER_DSN=null://null
 ```
 
 3. Установите все зависимости с помощью команды:

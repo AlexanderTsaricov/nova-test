@@ -41,6 +41,10 @@ class UpdateCurrencyRatesCommand extends Command
             }
 
             if ($rate !== null) {
+                $oldRate = $currency->getRate();
+                if ($oldRate != null) {
+                    $currency->setOldRate($oldRate);
+                }
                 $currency->setRate($rate);
                 $output->writeln("$code: $rate обновлён");
             } else {

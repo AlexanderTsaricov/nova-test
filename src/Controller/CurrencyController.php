@@ -42,6 +42,7 @@ final class CurrencyController extends AbstractController
                 'name' => $currency->getName(),
                 'code' => $currency->getCode(),
                 'rate' => $currency->getRate(),
+                'oldRate' => $currency->getOldRate()
             ];
         }
 

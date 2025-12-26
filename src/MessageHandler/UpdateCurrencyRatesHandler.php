@@ -32,6 +32,10 @@ class UpdateCurrencyRatesHandler
             }
 
             if ($rate !== null) {
+                $oldRate = $currency->getRate();
+                if ($oldRate != null) {
+                    $currency->setOldRate($oldRate);
+                }
                 $currency->setRate($rate);
                 echo sprintf("%s: %s обновлён\n", $code, $rate);
             } else {

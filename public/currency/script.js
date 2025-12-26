@@ -7,6 +7,12 @@ class UpdaterCurrency {
 
     constructor(url) {
         this.url = url;
+        this.sendRequest()
+            .then((jsonData) => {
+                jsonData.forEach((data) => {
+                    this.oldStates.push({'name': data['name'], rate: data['oldRate'], 'code': data['code']});
+                })
+            });
     }
 
     init(updateTime) {
@@ -19,13 +25,12 @@ class UpdaterCurrency {
         this.sendRequest()
             .then(jsonData => {
                 let newBox = '';
-                console.log(jsonData);
                 for (let index = 0; index < jsonData.length; index++) {
                     newBox += `<p class="rates_item" data-index="${index}">${jsonData[index]['name']} ${jsonData[index]['code']} ${jsonData[index]['rate']}`;
 
-                    if (this.oldStates[index] != null && this.oldStates[index]['rate'] < jsonData[index]['rate']) {
+                    if (this.oldStates[index] != null && this.oldStates[index]['oldRate'] < jsonData[index]['rate']) {
                         newBox += ' <span class="rates_update up">↑</span>';
-                    } else if (this.oldStates[index] != null && this.oldStates[index]['rate'] > jsonData[index]['rate']) {
+                    } else if (this.oldStates[index] != null && this.oldStates[index]['oldRate'] > jsonData[index]['rate']) {
                         newBox += ' <span class="rates_update down">↓</span>';
                     } else if (this.oldStates[index] != null) {
                         const pItem = document.querySelector(`.rates_item[data-index="${index}"]`);
@@ -34,9 +39,7 @@ class UpdaterCurrency {
                     } else {
                         newBox += ` <span class="rates_update">.<span>`;
                     }
-                    this.oldStates[index] = { ...jsonData[index] };
-
-
+                    this.oldStates[index] = {...jsonData[index]};
                     newBox += `</p>\n`;
                 }
 
@@ -99,7 +102,6 @@ document.addEventListener('DOMContentLoaded', function () {
             });
 
             const result = await response.json();
-            console.log('Added currency:', result);
         } catch (err) {
             console.error(err);
         }

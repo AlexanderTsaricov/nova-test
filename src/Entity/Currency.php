@@ -4,6 +4,7 @@ namespace App\Entity;
 
 use App\Repository\CurrencyRepository;
 use Doctrine\ORM\Mapping as ORM;
+use Doctrine\ORM\Query\Expr\Func;
 
 #[ORM\Entity(repositoryClass: CurrencyRepository::class)]
 class Currency
@@ -21,6 +22,9 @@ class Currency
 
     #[ORM\Column]
     private ?float $rate = null;
+
+    #[ORM\Column]
+    private ?float $oldRate = null;
 
     public function getId(): ?int
     {
@@ -59,6 +63,18 @@ class Currency
     public function setRate(float $rate): static
     {
         $this->rate = $rate;
+
+        return $this;
+    }
+
+    public function getOldRate():?float
+    {
+        return $this->oldRate;
+    }
+
+    public function setOldRate(float $rate): static
+    {
+        $this->oldRate = $rate;
 
         return $this;
     }
